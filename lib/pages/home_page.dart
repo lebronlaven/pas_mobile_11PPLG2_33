@@ -14,7 +14,6 @@ class HomePage extends GetView<HomeController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ⬅️ HEADER "DISCOVER"
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
               child: Text(
@@ -40,7 +39,7 @@ class HomePage extends GetView<HomeController> {
                 }
 
                 return RefreshIndicator(
-                  onRefresh: () => controller.fetchProducts(),
+                  onRefresh: () => controller.fetchShows(),
                   color: Colors.black,
                   child: GridView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -77,7 +76,6 @@ class HomePage extends GetView<HomeController> {
                                       child: ClipRRect(
                                         borderRadius: BorderRadius.circular(8),
                                         child: Image.network(
-                                          // ✅ FIXED: Gunakan image.medium dari model
                                           show.image.medium,
                                           width: double.infinity,
                                           fit: BoxFit.cover,
@@ -94,8 +92,6 @@ class HomePage extends GetView<HomeController> {
                                         ),
                                       ),
                                     ),
-
-                                    // ❤️ FAVORITE BUTTON
                                     Positioned(
                                       top: 8,
                                       right: 8,

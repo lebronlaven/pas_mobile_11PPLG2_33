@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../controllers/profile_controller.dart';
 
 class ProfilePage extends GetView<ProfileController> {
@@ -32,9 +33,89 @@ class ProfilePage extends GetView<ProfileController> {
         return SingleChildScrollView(
           child: Column(
             children: [
-
-              // JARAK ATAS (tanpa foto)
-              Container(padding: const EdgeInsets.only(top: 20)),
+              // ✅ FOTO PROFILE dengan CachedNetworkImage
+              Container(
+                padding: const EdgeInsets.only(top: 30, bottom: 20),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Avatar dengan border
+                    Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.black,
+                          width: 3,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.2),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
+                      ),
+                      child: CachedNetworkImage(
+                        imageUrl: controller.profileImageUrl.value,
+                        httpHeaders: const {
+                          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                          'Referer': 'https://www.pinterest.com/',
+                        },
+                        imageBuilder: (context, imageProvider) => CircleAvatar(
+                          radius: 65,
+                          backgroundImage: imageProvider,
+                        ),
+                        placeholder: (context, url) => CircleAvatar(
+                          radius: 65,
+                          backgroundColor: Colors.grey[200],
+                          child: const CircularProgressIndicator(
+                            color: Colors.black,
+                            strokeWidth: 2,
+                          ),
+                        ),
+                        errorWidget: (context, url, error) => CircleAvatar(
+                          radius: 65,
+                          backgroundColor: Colors.grey[200],
+                          child: const Icon(
+                            Icons.person,
+                            size: 70,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ),
+                    ),
+                    
+                    // ✅ Button untuk ganti foto
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap: () => controller.changeAvatar(),
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.black,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 3),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.3),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: const Icon(
+                            Icons.camera_alt,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
 
               // USERNAME
               Container(
@@ -56,7 +137,7 @@ class ProfilePage extends GetView<ProfileController> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.email_outlined, size: 16, color: Colors.grey[600]),
-                    const SizedBox(width: 6), // ini biar ikon & email ga nempel
+                    const SizedBox(width: 6),
                     Text(
                       controller.email.value,
                       style: TextStyle(
@@ -103,6 +184,9 @@ class ProfilePage extends GetView<ProfileController> {
                           "Contact via Instagram, Facebook, LinkedIn",
                           backgroundColor: Colors.black,
                           colorText: Colors.white,
+                          snackPosition: SnackPosition.BOTTOM,
+                          margin: EdgeInsets.all(16),
+                          borderRadius: 12,
                         );
                       },
                     ),

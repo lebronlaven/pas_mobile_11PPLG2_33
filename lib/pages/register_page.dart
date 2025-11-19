@@ -18,7 +18,6 @@ class RegisterPage extends GetView<RegisterController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Title
                 Container(
                   padding: const EdgeInsets.only(top: 5, bottom: 2),
                   child: const Text(
@@ -42,8 +41,7 @@ class RegisterPage extends GetView<RegisterController> {
                     ),
                   ),
                 ),
-                
-                // Full Name Field
+
                 Container(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: CustomTextField(
@@ -53,8 +51,7 @@ class RegisterPage extends GetView<RegisterController> {
                     label: 'Full Name',
                   ),
                 ),
-                
-                // Username Field
+
                 Container(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: CustomTextField(
@@ -64,8 +61,7 @@ class RegisterPage extends GetView<RegisterController> {
                     label: 'Username',
                   ),
                 ),
-                
-                // Email Field
+
                 Container(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: CustomTextField(
@@ -75,8 +71,7 @@ class RegisterPage extends GetView<RegisterController> {
                     label: 'Email',
                   ),
                 ),
-                
-                // Password Field
+
                 Container(
                   padding: const EdgeInsets.only(bottom: 25),
                   child: Obx(() => CustomTextField(
@@ -100,8 +95,7 @@ class RegisterPage extends GetView<RegisterController> {
                         ),
                       )),
                 ),
-                
-                // Register Button
+
                 Container(
                   padding: const EdgeInsets.only(bottom: 30),
                   child: Obx(() => controller.isLoading.value
@@ -118,8 +112,7 @@ class RegisterPage extends GetView<RegisterController> {
                           textColor: Colors.white,
                         )),
                 ),
-                
-                // Login Link
+
                 Container(
                   padding: const EdgeInsets.only(bottom: 30),
                   child: Center(

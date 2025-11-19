@@ -11,7 +11,6 @@ class LoginModel {
     this.isLoggedIn = false,
   });
 
-  // Validasi Login (Admin123) - fallback if API fails
   static bool validate(String username, String password) {
     return username == 'Admin123' && password == 'Admin123';
   }

@@ -9,13 +9,12 @@ class ClientNetwork {
   static const String registerUrl = 'https://mediadwi.com/api/latihan/register-user';
   static const String loginUrl = 'https://mediadwi.com/api/latihan/login';
 
-  static String get productsUrl => baseUrl + productsEndpoint;
+  static String get showsUrl => baseUrl + productsEndpoint;
 
-  // Fetch products dari SHiw API
-  static Future<List<Shows>> fetchProducts() async {
+  static Future<List<Shows>> fetchShows() async {
     try {
-      print('Fetching products from: $productsUrl');
-      final response = await http.get(Uri.parse(productsUrl));
+      print('Fetching products from: $showsUrl');
+      final response = await http.get(Uri.parse(showsUrl));
 
       print('Response Status: ${response.statusCode}');
       

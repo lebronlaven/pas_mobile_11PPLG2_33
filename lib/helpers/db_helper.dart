@@ -9,7 +9,7 @@ class DatabaseHelper {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('characters.db');
+    _database = await _initDB('shows.db'); 
     return _database!;
   }
 
@@ -19,7 +19,7 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 2, // ⬅️ VERSION 2
+      version: 3, 
       onCreate: _createDB,
       onUpgrade: _onUpgrade,
     );
@@ -28,26 +28,26 @@ class DatabaseHelper {
   Future _createDB(Database db, int version) async {
     const idType = 'INTEGER PRIMARY KEY';
     const textType = 'TEXT NOT NULL';
+    const textTypeNullable = 'TEXT';
 
     await db.execute('''
       CREATE TABLE favorites (
         id $idType,
         nameShows $textType,
-        urlShows $textType,
-        thumbImg $textType,
-        colorMain $textType,
+        urlShows $textTypeNullable,
+        thumbImg $textTypeNullable,
+        colorMain $textTypeNullable
       )
     ''');
   }
 
-  // ⬅️ UPGRADE DATABASE
   Future _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    if (oldVersion < 2) {
-      await db.execute('ALTER TABLE favorites ADD COLUMN price REAL');
+    if (oldVersion < 3) {
+      await db.execute('DROP TABLE IF EXISTS favorites');
+      await _createDB(db, newVersion);
     }
   }
 
-  // INSERT
   Future<int> insertFavorite(Map<String, dynamic> favorite) async {
     final db = await instance.database;
 
@@ -58,34 +58,30 @@ class DatabaseHelper {
     );
   }
 
-  // READ ALL
   Future<List<Map<String, dynamic>>> getAllFavorites() async {
     final db = await instance.database;
     return await db.query('favorites', orderBy: 'id DESC');
   }
 
-  // CHECK FAVORITE
-  Future<bool> isFavorite(int characterId) async {
+  Future<bool> isFavorite(int showId) async {
     final db = await instance.database;
     final result = await db.query(
       'favorites',
       where: 'id = ?',
-      whereArgs: [characterId],
+      whereArgs: [showId],
     );
     return result.isNotEmpty;
   }
 
-  // DELETE BY CHARACTER ID
-  Future<int> deleteFavorite(int characterId) async {
+  Future<int> deleteFavorite(int showId) async {
     final db = await instance.database;
     return await db.delete(
       'favorites',
       where: 'id = ?',
-      whereArgs: [characterId],
+      whereArgs: [showId],
     );
   }
 
-  // DELETE ALL
   Future<int> deleteAllFavorites() async {
     final db = await instance.database;
     return await db.delete('favorites');
