@@ -45,13 +45,12 @@ class LoginController extends GetxController {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('token', token);
         await prefs.setString('username', username);
-        
-        // Ambil email yang tersimpan saat register
+
         String? savedEmail = prefs.getString('registered_email');
         if (savedEmail != null && savedEmail.isNotEmpty) {
           await prefs.setString('email', savedEmail);
         } else {
-          // Jika tidak ada email tersimpan, gunakan default
+
           await prefs.setString('email', '$username@gmail.com');
         }
 
@@ -65,7 +64,6 @@ class LoginController extends GetxController {
 
         Get.offAllNamed(AppRoutes.bottomNavigation);
       } else {
-        // Show specific error message from API
         String errorMsg = response['message'] ?? 'Login gagal';
         Get.snackbar(
           'Error',
@@ -78,19 +76,17 @@ class LoginController extends GetxController {
       }
     } catch (e) {
       print('Login error caught: $e');
-      
-      // Fallback to static validation if API fails
+
       if (LoginModel.validate(username, password)) {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('token', 'fallback_token');
         await prefs.setString('username', username);
-        
-        // Ambil email yang tersimpan saat register
+
         String? savedEmail = prefs.getString('registered_email');
         if (savedEmail != null && savedEmail.isNotEmpty) {
           await prefs.setString('email', savedEmail);
         } else {
-          // Jika tidak ada email tersimpan, gunakan default
+
           await prefs.setString('email', '$username@gmail.com');
         }
 

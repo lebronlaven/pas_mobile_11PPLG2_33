@@ -68,7 +68,6 @@ class RegisterController extends GetxController {
       return;
     }
 
-    // Basic email validation
     if (!email.contains('@') || !email.contains('.')) {
       Get.snackbar(
         'Error',
@@ -95,7 +94,6 @@ class RegisterController extends GetxController {
       print('Register response received: $response');
 
       if (response['status'] == true) {
-        // Simpan email ke SharedPreferences untuk digunakan di profile
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('registered_email', email);
         
@@ -108,7 +106,6 @@ class RegisterController extends GetxController {
           duration: const Duration(seconds: 3),
         );
 
-        // Clear all fields
         usernameController.clear();
         passwordController.clear();
         fullNameController.clear();

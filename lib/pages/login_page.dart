@@ -80,8 +80,6 @@ class LoginPage extends GetView<LoginController> {
                       )),
                 ),
 
-                
-                // Login Button
                 Container(
                   padding: const EdgeInsets.only(bottom: 30),
                   child: Obx(() => controller.isLoading.value
@@ -98,8 +96,7 @@ class LoginPage extends GetView<LoginController> {
                           textColor: Colors.white,
                         )),
                 ),
-                
-                // Register Link
+
                 Container(
                   padding: const EdgeInsets.only(bottom: 30),
                   child: Center(
